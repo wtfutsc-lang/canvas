@@ -115,26 +115,61 @@ img.src="images.jpg";
 // ctx.fillRect(0,0,canvas.width, canvas.height);
 // };
 
+img.onload=()=>{
+    ctx.save();
+
+    ctx.beginPath();
+    ctx.arc(150,150,60,0,Math.PI*2);
+    ctx.clip();
+
+    ctx.drawImage(img,90,90,120,120);
+
+    ctx.restore();
+};
+
+// let x=0;
 // img.onload=()=>{
-//     ctx.save();
-
-//     ctx.beginPath();
-//     ctx.arc(150,150,60,0,Math.PI*2);
-//     ctx.clip();
-
-//     ctx.drawImage(img,90,90,120,120);
-
-//     ctx.restore();
+//     function animate(){
+//         ctx.clearRect(0,0,canvas.width, canvas.height)
+//         ctx.drawImage(img,x,100,200,150);
+//         x+=2;
+//         if(x>canvas.width) x =-80;
+//         requestAnimationFrame(animate);
+//     }
+//     animate();
 // };
 
-let x=0;
-img.onload=()=>{
-    function animate(){
-        ctx.clearRect(0,0,canvas.width, canvas.height)
-        ctx.drawImage(img,x,100,200,150);
-        x+=2;
-        if(x>canvas.width) x =-80;
-        requestAnimationFrame(animate);
-    }
-    animate();
-};
+ctx.shadowColor="rgba(0,0,0,0.35)";
+ctx.shadowBlur=12;
+ctx.shadowOffsetX=8;
+ctx.shadowOffsetY=8;
+ctx.fillStyle="#ffd166";
+ctx.fillRect(60,60,160,100);
+
+// ctx.shadowColor="rgba(0,0,0,0.4)";
+// ctx.shadowBlur=8;
+// ctx.shadowOffsetX=4;
+// ctx.shadowOffsetY=4;
+// ctx.lineWidth=8;
+// ctx.fillStyle="#118ab2";
+// ctx.beginPath();
+// ctx.moveTo(50,200);
+// ctx.lineTo(250,200);
+// ctx.stroke();
+
+const imageData=ctx.getImageData(0,0,canvas.width, canvas.height);
+const data = imageData.data;
+for(let i=0;i<data.length; i+=4){
+    const r =data[i];
+    const g = data[i+1];
+    const b =data[i+2];
+
+    const gray =(r+g+b)/3;
+
+    data[i]=gray;
+    data[i+1]=gray;
+    data[i+2]=gray;
+}
+
+ctx.putImageData(imageData, 0,0);
+
